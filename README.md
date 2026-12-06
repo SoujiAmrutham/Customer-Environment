@@ -12,6 +12,7 @@ A small, customer-hosted knowledge-retrieval agent packaged for an isolated Dock
 - [Operational runbook](docs/runbook.md) — deployment, verification, incident response, backup, and recovery.
 - [Knowledge transfer guide](docs/knowledge-transfer.md) — customer operating and maintenance procedures.
 - [Reusable asset proposal](docs/reusable-asset.md) — candidate shared deployment asset and governance.
+- [Customer deployment readiness review](docs/customer-deployment-review.md) — enterprise deployment model, constraints, operations, handoff, and risk assessment.
 
 ## Requirements
 
