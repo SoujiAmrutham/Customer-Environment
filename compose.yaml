@@ -1,0 +1,46 @@
+services:
+  agent:
+    build:
+      context: .
+    image: customer-operations-agent:1.0.0
+    restart: unless-stopped
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp:noexec,nosuid,size=16m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 100
+    mem_limit: 256m
+    cpus: 0.50
+    environment:
+      PORT: "8080"
+      HOST: "0.0.0.0"
+      AGENT_API_TOKEN_FILE: /run/secrets/agent_api_token
+    secrets:
+      - agent_api_token
+    ports:
+      - "127.0.0.1:8080:8080"
+    networks:
+      - customer_private
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:8080/readyz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+
+secrets:
+  agent_api_token:
+    file: ./secrets/agent_api_token
+
+networks:
+  customer_private:
+    driver: bridge
+    internal: true

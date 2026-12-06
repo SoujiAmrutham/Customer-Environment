@@ -1,0 +1,7 @@
+.git
+.gitignore
+node_modules
+secrets
+test
+docs
+npm-debug.log*

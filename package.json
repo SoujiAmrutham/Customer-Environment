@@ -1,0 +1,13 @@
+{
+  "name": "customer-operations-agent",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A customer-hosted, private-network knowledge retrieval agent",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
